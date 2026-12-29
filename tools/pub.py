@@ -4,9 +4,10 @@ h=open(P+'index.html').read()
 def rep(a,b):
     global h
     assert h.count(a)==1,a; h=h.replace(a,b)
+# the last line added under the title is Vercel Web Analytics, which counts visits
 h,n=re.subn(r'<meta name="claude:search"[^>]*>\n','',h);assert n==1
 D="Run, leap and fly with young Hanuman through six adventures. Free to play in your phone's browser."
-rep('<title>The Hanuman game</title>','<title>The Hanuman game</title>\n<meta name="description" content="%s"><meta name="theme-color" content="#14183c">\n<link rel="icon" type="image/webp" href="img/map-stand.webp">'%D)
+rep('<title>The Hanuman game</title>','<title>The Hanuman game</title>\n<meta name="description" content="%s"><meta name="theme-color" content="#14183c">\n<link rel="icon" type="image/webp" href="img/map-stand.webp">'%D+'\n<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>')
 rep('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">','<style>'+''.join("@font-face{font-family:'Baloo 2';font-weight:%d;font-display:swap;src:url(lib/baloo-2-latin-%d-normal.woff2) format('woff2')}"%(w,w) for w in(600,800))+'</style>')
 rep('https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js','lib/phaser-3.90.0.min.js')
 open(P+'index.html','w').write(h)

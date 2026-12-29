@@ -3,7 +3,7 @@ const S='/root/pub',n=+process.argv[2],port=8700+n;
 http.createServer((q,r)=>{const u=q.url.split('?')[0],p=S+(u==='/'?'/index.html':u);fs.readFile(p,(e,b)=>{r.writeHead(e?404:200,{'content-type':{webp:'image/webp',js:'text/javascript',html:'text/html',mp3:'audio/mpeg',woff2:'font/woff2'}[p.split('.').pop()]||''});r.end(b)})}).listen(port);
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
 const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true});let bytes=0,bad=[];
-p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+r.url())});p.on('request',r=>{if(!/^(http:\/\/localhost|data:|blob:)/.test(r.url()))bad.push('OUT '+r.url())});p.on('pageerror',e=>bad.push('ERR '+e.message));
+p.on('response',r=>{if(r.status()>=400&&!r.url().includes('/_vercel/'))bad.push(r.status()+r.url())});p.on('request',r=>{if(!/^(http:\/\/localhost|data:|blob:)/.test(r.url()))bad.push('OUT '+r.url())});p.on('pageerror',e=>bad.push('ERR '+e.message));
 p.on('response',async r=>{try{bytes+=(await r.body()).length}catch{}});
 await p.goto('http://localhost:'+port);await p.waitForFunction(()=>window.game,null,{timeout:60000});await p.waitForTimeout(1500);const font=await p.evaluate(()=>[...document.fonts].map(f=>f.weight+f.status).join());const b0=bytes;
 if(n===1)await p.screenshot({path:'/root/w/map.png'});
